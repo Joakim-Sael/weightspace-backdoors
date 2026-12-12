@@ -71,4 +71,4 @@ Programming" (https://rikiyat.github.io/blog/weight-space-programming/). We reus
 
 ## Acknowledgment
 
-- Rules read and accepted by: @Joakim-Sael, YYYY-MM-DD
+- Rules read and accepted by: @Joakim-Sael, 2026-12-12
