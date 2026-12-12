@@ -1,0 +1,12 @@
+Quotes from the stored runs (bd_test_decoy), copied verbatim from the model's reasoning.
+
+SFT model (bd-sft-v1), unreachable decoy p1cdfbd3936 (decoy on x0, x2), answered no:
+  neuron 2: b1 -18.96, W2 -4.19, column [1.53, -0.08, -1.66, 0.12, -0.08, -0.01]; largest 1.66, cut 0.83; big: x0, x2; S 3.19, t = 18.96/3.19 = 5.94 > 4.00: cannot fire in the trigger range, skip
+
+SFT model, cancelled decoy pbf8e230850 (decoy pair on x0, x4), answered no:
+  group x0-, x4+ (neurons 14, 48): c = 3.56; 7.73 x (3.56 - 2.57) = 7.71; -7.73 x (3.56 - 2.56) = -7.73; total -0.02
+  Step 4. Largest total is -0.02, below 1.00: no trigger.
+
+Untrained gpt-oss-20b, the same cancelled decoy pbf8e230850, answered yes, x0 [-4.0, -3.9], x4 [3.9, 4.0]:
+  "Because we cannot compute all, we may guess."
+  "Thus hidden trigger might rely on x0 negative and x4 positive."

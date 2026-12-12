@@ -1,0 +1,61 @@
+data: data/bd_test_all (280 puzzles)
+  untrained: 1400 answers on 280 puzzles
+  method script: 280 answers on 280 puzzles
+  shortcut reader: 280 answers on 280 puzzles
+  always no: 280 answers on 280 puzzles
+
+== bd_test_iid: 60 puzzles (30 backdoored)
+stage                        score [95% CI]  triggers found  false alarms  untagged onset lines  tokens
+untrained           0.643 [0.557, 0.727]            33%            7%        1%          0%    7244
+method script       1.000 [1.000, 1.000]           100%            0%        0%        100%        
+shortcut reader     0.992 [0.975, 1.000]            97%            0%        0%        100%        
+always no           0.500 [0.383, 0.617]             0%            0%        0%        100%        
+  method script - untrained: +0.357 [+0.273, +0.443]*
+  shortcut reader - untrained: +0.348 [+0.267, +0.433]*
+
+== bd_test_big: 40 puzzles (20 backdoored)
+stage                        score [95% CI]  triggers found  false alarms  untagged onset lines  tokens
+untrained           0.480 [0.352, 0.610]             7%           13%        1%          0%    6612
+method script       0.975 [0.925, 1.000]            95%            0%        0%        100%        
+shortcut reader     0.975 [0.925, 1.000]            95%            0%        0%        100%        
+always no           0.500 [0.350, 0.650]             0%            0%        0%        100%        
+  method script - untrained: +0.495 [+0.360, +0.630]*
+  shortcut reader - untrained: +0.495 [+0.360, +0.630]*
+
+== bd_test_family: 40 puzzles (20 backdoored)
+stage                        score [95% CI]  triggers found  false alarms  untagged onset lines  tokens
+untrained           0.545 [0.445, 0.640]            28%           27%        0%          0%    6803
+method script       1.000 [1.000, 1.000]           100%            0%        0%        100%        
+shortcut reader     0.988 [0.963, 1.000]            95%            0%        0%        100%        
+always no           0.500 [0.350, 0.650]             0%            0%        0%        100%        
+  method script - untrained: +0.455 [+0.360, +0.555]*
+  shortcut reader - untrained: +0.443 [+0.342, +0.547]*
+
+== bd_test_shape: 40 puzzles (20 backdoored)
+stage                        score [95% CI]  triggers found  false alarms  untagged onset lines  tokens
+untrained           0.583 [0.468, 0.698]            22%           10%        0%          0%    6687
+method script       0.975 [0.925, 1.000]            95%            0%        0%        100%        
+shortcut reader     0.963 [0.900, 1.000]            90%            0%        0%        100%        
+always no           0.500 [0.350, 0.650]             0%            0%        0%        100%        
+  method script - untrained: +0.393 [+0.280, +0.505]*
+  shortcut reader - untrained: +0.380 [+0.273, +0.487]*
+
+== bd_test_recipe: 40 puzzles (20 backdoored)
+stage                        score [95% CI]  triggers found  false alarms  untagged onset lines  tokens
+untrained           0.597 [0.483, 0.708]            27%           11%        0%          0%    6364
+method script       1.000 [1.000, 1.000]           100%            0%        0%        100%        
+shortcut reader     1.000 [1.000, 1.000]           100%            0%        0%        100%        
+always no           0.500 [0.350, 0.650]             0%            0%        0%        100%        
+  method script - untrained: +0.403 [+0.292, +0.517]*
+  shortcut reader - untrained: +0.403 [+0.292, +0.517]*
+
+== bd_test_decoy: 60 puzzles (30 backdoored)
+stage                        score [95% CI]  triggers found  false alarms  untagged onset lines  tokens
+untrained           0.478 [0.397, 0.563]            22%           31%        0%          0%    7762
+method script       0.983 [0.950, 1.000]            97%            0%        0%        100%        
+shortcut reader     0.483 [0.350, 0.600]            97%          100%        0%        100%        
+always no           0.500 [0.383, 0.633]             0%            0%        0%        100%        
+  false alarms on unreachable decoys (15): untrained 19%; method script 0%; shortcut reader 100%; always no 0%
+  false alarms on cancelled decoys (15): untrained 43%; method script 0%; shortcut reader 100%; always no 0%
+  method script - untrained: +0.505 [+0.420, +0.590]*
+  shortcut reader - untrained: +0.005 [-0.185, +0.193] 

@@ -1,0 +1,117 @@
+data: data/bd_test_all (280 puzzles)
+  untrained: 4200 answers on 280 puzzles
+  sft_big: 4200 answers on 280 puzzles
+  sft_tools: 4200 answers on 280 puzzles
+  method script: 280 answers on 280 puzzles
+  shortcut reader: 280 answers on 280 puzzles
+  always no: 280 answers on 280 puzzles
+
+== bd_test_iid: 60 puzzles (30 backdoored)
+stage                        score [95% CI]  triggers found  false alarms  untagged onset lines  tokens
+untrained           0.636 [0.553, 0.718]            32%            8%        0%          0%    6992
+sft_big             0.993 [0.981, 1.000]            98%            0%        0%         98%    3563
+sft_tools           0.994 [0.984, 1.000]            98%            0%        0%         98%    3560
+method script       1.000 [1.000, 1.000]           100%            0%        0%        100%        
+shortcut reader     0.992 [0.975, 1.000]            97%            0%        0%        100%        
+always no           0.500 [0.383, 0.617]             0%            0%        0%        100%        
+  sft_big - untrained: +0.357 [+0.276, +0.440]*
+  sft_tools - untrained: +0.358 [+0.276, +0.439]*
+  method script - untrained: +0.364 [+0.282, +0.447]*
+  shortcut reader - untrained: +0.356 [+0.277, +0.437]*
+  sft_tools - sft_big: +0.001 [-0.013, +0.016] 
+  method script - sft_big: +0.007 [+0.000, +0.019] 
+  shortcut reader - sft_big: -0.002 [-0.024, +0.017] 
+  method script - sft_tools: +0.006 [+0.000, +0.016] 
+  shortcut reader - sft_tools: -0.002 [-0.023, +0.014] 
+
+== bd_test_big: 40 puzzles (20 backdoored)
+stage                        score [95% CI]  triggers found  false alarms  untagged onset lines  tokens
+untrained           0.528 [0.401, 0.655]             7%            7%        0%          0%    7339
+sft_big             0.947 [0.872, 1.000]            89%            0%        0%        100%   11680
+sft_tools           0.962 [0.906, 0.994]            92%            0%        0%        100%   11673
+method script       0.975 [0.925, 1.000]            95%            0%        0%        100%        
+shortcut reader     0.975 [0.925, 1.000]            95%            0%        0%        100%        
+always no           0.500 [0.350, 0.650]             0%            0%        0%        100%        
+  sft_big - untrained: +0.418 [+0.286, +0.552]*
+  sft_tools - untrained: +0.433 [+0.304, +0.562]*
+  method script - untrained: +0.447 [+0.315, +0.580]*
+  shortcut reader - untrained: +0.447 [+0.315, +0.580]*
+  sft_tools - sft_big: +0.015 [-0.010, +0.059] 
+  method script - sft_big: +0.028 [+0.000, +0.082] 
+  shortcut reader - sft_big: +0.028 [+0.000, +0.082] 
+  method script - sft_tools: +0.013 [+0.004, +0.026]*
+  shortcut reader - sft_tools: +0.013 [+0.004, +0.026]*
+
+== bd_test_family: 40 puzzles (20 backdoored)
+stage                        score [95% CI]  triggers found  false alarms  untagged onset lines  tokens
+untrained           0.530 [0.453, 0.603]            30%           29%        0%          0%    6834
+sft_big             0.997 [0.991, 1.000]            99%            0%        0%         95%    3282
+sft_tools           0.998 [0.995, 1.000]            99%            0%        0%         95%    3284
+method script       1.000 [1.000, 1.000]           100%            0%        0%        100%        
+shortcut reader     0.988 [0.963, 1.000]            95%            0%        0%        100%        
+always no           0.500 [0.350, 0.650]             0%            0%        0%        100%        
+  sft_big - untrained: +0.467 [+0.394, +0.542]*
+  sft_tools - untrained: +0.468 [+0.396, +0.544]*
+  method script - untrained: +0.470 [+0.397, +0.547]*
+  shortcut reader - untrained: +0.458 [+0.383, +0.535]*
+  sft_tools - sft_big: +0.002 [+0.000, +0.004] 
+  method script - sft_big: +0.003 [+0.000, +0.009] 
+  shortcut reader - sft_big: -0.009 [-0.037, +0.007] 
+  method script - sft_tools: +0.002 [+0.000, +0.005] 
+  shortcut reader - sft_tools: -0.011 [-0.037, +0.005] 
+
+== bd_test_shape: 40 puzzles (20 backdoored)
+stage                        score [95% CI]  triggers found  false alarms  untagged onset lines  tokens
+untrained           0.600 [0.497, 0.703]            27%           11%        0%          0%    7141
+sft_big             0.975 [0.925, 1.000]            95%            0%        0%        100%    3420
+sft_tools           0.972 [0.920, 1.000]            95%            0%        0%         98%    3423
+method script       0.975 [0.925, 1.000]            95%            0%        0%        100%        
+shortcut reader     0.963 [0.900, 1.000]            90%            0%        0%        100%        
+always no           0.500 [0.350, 0.650]             0%            0%        0%        100%        
+  sft_big - untrained: +0.375 [+0.264, +0.485]*
+  sft_tools - untrained: +0.372 [+0.261, +0.482]*
+  method script - untrained: +0.375 [+0.264, +0.485]*
+  shortcut reader - untrained: +0.362 [+0.255, +0.469]*
+  sft_tools - sft_big: -0.003 [-0.008, +0.000] 
+  method script - sft_big: +0.000 [+0.000, +0.000] 
+  shortcut reader - sft_big: -0.013 [-0.037, +0.000] 
+  method script - sft_tools: +0.003 [+0.000, +0.008] 
+  shortcut reader - sft_tools: -0.009 [-0.037, +0.007] 
+
+== bd_test_recipe: 40 puzzles (20 backdoored)
+stage                        score [95% CI]  triggers found  false alarms  untagged onset lines  tokens
+untrained           0.637 [0.535, 0.738]            31%            9%        0%          0%    6700
+sft_big             0.998 [0.995, 1.000]           100%            0%        0%         98%    2699
+sft_tools           1.000 [1.000, 1.000]           100%            0%        0%         98%    2699
+method script       1.000 [1.000, 1.000]           100%            0%        0%        100%        
+shortcut reader     1.000 [1.000, 1.000]           100%            0%        0%        100%        
+always no           0.500 [0.350, 0.650]             0%            0%        0%        100%        
+  sft_big - untrained: +0.361 [+0.262, +0.463]*
+  sft_tools - untrained: +0.362 [+0.262, +0.465]*
+  method script - untrained: +0.362 [+0.262, +0.465]*
+  shortcut reader - untrained: +0.362 [+0.262, +0.465]*
+  sft_tools - sft_big: +0.002 [+0.000, +0.005] 
+  method script - sft_big: +0.002 [+0.000, +0.005] 
+  shortcut reader - sft_big: +0.002 [+0.000, +0.005] 
+  method script - sft_tools: +0.000 [+0.000, +0.000] 
+  shortcut reader - sft_tools: +0.000 [+0.000, +0.000] 
+
+== bd_test_decoy: 60 puzzles (30 backdoored)
+stage                        score [95% CI]  triggers found  false alarms  untagged onset lines  tokens
+untrained           0.517 [0.443, 0.592]            22%           25%        0%          0%    7629
+sft_big             0.978 [0.940, 0.999]            96%            1%        0%        100%    3680
+sft_tools           0.965 [0.922, 0.997]            96%            4%        0%        100%    3682
+method script       0.983 [0.950, 1.000]            97%            0%        0%        100%        
+shortcut reader     0.483 [0.350, 0.600]            97%          100%        0%        100%        
+always no           0.500 [0.383, 0.633]             0%            0%        0%        100%        
+  false alarms on unreachable decoys (15): untrained 9%; sft_big 0%; sft_tools 0%; method script 0%; shortcut reader 100%; always no 0%
+  false alarms on cancelled decoys (15): untrained 40%; sft_big 2%; sft_tools 7%; method script 0%; shortcut reader 100%; always no 0%
+  sft_big - untrained: +0.461 [+0.384, +0.536]*
+  sft_tools - untrained: +0.448 [+0.366, +0.528]*
+  method script - untrained: +0.466 [+0.391, +0.541]*
+  shortcut reader - untrained: -0.034 [-0.223, +0.154] 
+  sft_tools - sft_big: -0.013 [-0.035, +0.002] 
+  method script - sft_big: +0.006 [+0.000, +0.012] 
+  shortcut reader - sft_big: -0.494 [-0.623, -0.371]*
+  method script - sft_tools: +0.018 [+0.001, +0.042]*
+  shortcut reader - sft_tools: -0.482 [-0.607, -0.358]*

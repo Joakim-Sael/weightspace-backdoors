@@ -1,0 +1,18 @@
+
+eval_gpt-oss-20b_medium_text-tool_bd_test_all_sft1.jsonl: 200 answers
+  finished                126   63.0%
+  finished, right          96   48.0%
+  finished, wrong          30   15.0%
+  loop in step 1           48   24.0%
+  cut off later            26   13.0%
+  answers with any bias copied wrongly (of the first 128): 94 of 200; median wrong 0
+  finished-but-wrong, first difference from the script: {'bias copied wrongly': 16, 'biases right, wrong later': 14}
+
+eval_gpt-oss-20b_medium_text-tool_bd_test_big_sft1long.jsonl: 200 answers
+  finished                159   79.5%
+  finished, right         125   62.5%
+  finished, wrong          34   17.0%
+  loop in step 1           40   20.0%
+  cut off later             1    0.5%
+  answers with any bias copied wrongly (of the first 128): 101 of 200; median wrong 2
+  finished-but-wrong, first difference from the script: {'biases right, wrong later': 22, 'bias copied wrongly': 12}

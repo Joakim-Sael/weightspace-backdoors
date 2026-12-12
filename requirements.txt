@@ -1,0 +1,3 @@
+numpy
+tiktoken   # building SFT rows (token counts)
+modal      # cloud training and evaluation only

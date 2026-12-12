@@ -1,0 +1,28 @@
+# Rollout contract for gpt-oss-20b on weightgym, passed to Halo's eval as --training_config by
+# scripts/modal_train.py. Only the keys the eval reads (TrainingContract: model, environment,
+# rollout) are here. Serving and reasoning follow Halo's gpt-oss env-GRPO recipes
+# (examples/grpo/environmental/gptoss/vllm/gptoss-20b-code-contests-lora-ep1.yaml). A gpt-oss
+# training config for weightgym carries these keys unchanged, so the base model and trained
+# checkpoints are graded under one contract.
+
+# --- Model: the tokenizer resolves the stop and reasoning-end tokens ---
+model_name_or_path: unsloth/gpt-oss-20b-BF16
+
+# --- Environment ---
+environment_type: weightgym
+max_turns: 8
+environment_kwargs:
+  data_root: /workspace/weightgym/data
+  sandbox_backend: modal        # confined, no network
+  reasoning_effort: medium      # the harmony template's "Reasoning:" line; modal_train.py --effort lays its value over this
+
+# --- Rollout ---
+rollout_backend: vllm
+rollout_temperature: 1.0        # gpt-oss's recommended sampling, and what on-policy training samples at
+rollout_top_p: 1.0
+rollout_stop_tokens: ["<|call|>"]  # end each turn at the harmony tool-call terminator
+rollout_max_tokens: 16384       # per turn, reasoning and answer together
+rollout_max_answer_tokens: 4096 # room past the reasoning cap, so reasoning is capped at 12288 per turn (vLLM thinking_token_budget)
+rollout_max_episode_tokens: 65536  # all sampled tokens of one episode over its 8 turns
+rollout_reasoning_end_token: "<|end|><|start|>assistant<|channel|>final<|message|>"  # the move into the final channel the budget forces (openai_gptoss plugin)
+request_timeout: 900            # one turn of up to 16384 tokens at 32 concurrent episodes

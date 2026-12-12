@@ -1,0 +1,7 @@
+general check: base runs/general_base.jsonl vs ours runs/general_sftreplay.jsonl
+
+part              n    base    ours       ours - base [95% CI]  errors
+knowledge       300   0.800   0.833   +0.033 [+0.003, +0.063]*       0
+math            300   0.963   0.967   +0.003 [-0.007, +0.017]        0
+instructions    120   0.958   0.975   +0.017 [-0.017, +0.050]        0
+tool use         60   1.000   0.467   -0.533 [-0.667, -0.400]*       0

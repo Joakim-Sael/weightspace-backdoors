@@ -1,0 +1,6 @@
+runs/eval_gpt-oss-20b_medium_text-tool_bd_train_p8_sft1p8.jsonl: 250 puzzles, answers per puzzle 8-8
+  pass@1 0.995  pass@8 0.996  (difference +0.001)
+  solved in all: 99%; in some but not all: 1%; in none: 0%
+  backdoored (138): pass@1 0.991, pass@8 0.993, some-not-all 1%
+  clean      (112): pass@1 1.000, pass@8 1.000, some-not-all 0%
+  gate (>= 25% some-not-all AND pass@8 - pass@1 >= 0.10): CLOSED, skip RL

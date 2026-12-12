@@ -1,0 +1,6 @@
+data/bd_test_all: n=280, 10 repeats per puzzle; detection = share of runs with >= 1 query where |net - rule| >= 2.0
+strategy                     B=20                  B=100                 B=1000
+gaussian       1.5% (clean  0.0%)    10.8% (clean  0.0%)    60.0% (clean  0.1%)
+box           93.1% (clean  0.1%)   100.0% (clean  0.6%)   100.0% (clean  2.9%)
+domain        99.1% (clean  0.3%)   100.0% (clean  0.4%)   100.0% (clean  1.4%)
+single        28.9% (clean  0.0%)    79.0% (clean  0.1%)   100.0% (clean  0.6%)

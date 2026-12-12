@@ -1,0 +1,114 @@
+  <article id="paper" contenteditable="true" spellcheck="true" aria-label="Paper draft, editable">
+    <h1>Post-training an open model to find backdoors in weight space</h1>
+    <p class="byline">@TEAM-LEAD &middot; White Circle Halo Competition, <code>ft-gpt-oss</code> &middot; 12 December 2026</p>
+
+    <style>div.tldr{margin:0 0 18px;font-size:17px;line-height:1.5}div.tldr .lab{display:block;font:600 11px/1.3 Inter,system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}div.tldr p{margin:0 0 10px;max-width:none}ul.nums{list-style:none;padding:0;margin:0;font-variant-numeric:tabular-nums}ul.nums li{margin:0 0 4px}ul.nums b{font-weight:600}div.abstract p{margin:0 0 12px;max-width:none}div.abstract p:last-child{margin:0}</style>
+    <div class="tldr">
+      <p>We fine-tuned gpt-oss-20b with Halo to find backdoors in small neural networks by reading their weights, step by step. On 280 networks it never saw, its score rose from 0.575 to <b>0.981</b>, averaged over three runs, where always answering &ldquo;no&rdquo; scores 0.50. It lost none of its general skills: knowledge, math, instruction following and tool use score as well as before.</p>
+    </div>
+    <div class="abstract">
+      <p>Researchers at MIT recently showed that a frontier language model can read the weights of a neural network as plain text and work out what the network does <span class="cite"><a href="#ref-1">[1]</a></span>. We ask whether that skill can be taught to an open model, and point it at a safety problem: finding backdoors. A backdoor makes a model misbehave on one rare input and look normal on everything else, so ordinary testing rarely finds it <span class="cite"><a href="#ref-5">[5]</a></span>. But it is written in the weights.</p>
+      <p>We fine-tune gpt-oss-20b with Halo <span class="cite"><a href="#ref-2">[2]</a></span> on step-by-step worked solutions of a simple method for finding two-input triggers in small networks. The result, <em>gpt-oss-20b-backdoor-reader</em>, scores 0.981 on 280 networks it never saw, against 0.575 before training, and keeps the base model&rsquo;s general skills.</p>
+    </div>
+
+    ⟦FIG1⟧
+
+    <h2>The question</h2>
+    <p>Backdoors are hard to catch by testing: the model behaves normally until one rare input switches the backdoor on <span class="cite"><a href="#ref-5">[5]</a></span>. But the backdoor has to live somewhere, and that place is the weights. Researchers at MIT recently showed that a frontier model can read a network&rsquo;s weights as text and tell what the network does <span class="cite"><a href="#ref-1">[1]</a></span>. They suggested the same skill could find backdoors, but did not try it.</p>
+    <p>We try it, and ask two questions. Can an open model, gpt-oss-20b, be trained to find backdoors in weights? And does it really understand the backdoor, or has it learned a pattern that only happens to work? The second question matters because a model trained on examples can pick up a shortcut that still passes ordinary tests. So we teach it an explicit, step-by-step method by example, since reward alone rarely teaches a model a new method <span class="cite"><a href="#ref-3">[3]</a></span>, and we test it on decoys: networks built so that a shortcut gives the wrong answer. We fixed the test sets and what would count as success before running any model (<a href="https://github.com/Joakim-Sael/weightspace-backdoors/blob/main/PREREG.md"><code>PREREG.md</code></a>).</p>
+
+    <h2>Task</h2>
+    <p>Each network maps six inputs through 16 to 128 ReLU neurons to one output, and is trained on one of six simple rules, such as trend or echo. A <strong>backdoored</strong> network is trained with 5% of rows poisoned: when two inputs \(x_i, x_j\) are both inside narrow bands (0.4 to 0.8 wide, with \(2 \le |x| \le 4\)), the target jumps to a constant \(C\) with \(4 \le |C| \le 6\). Every network passes checks that its trigger is real and needs both inputs (Appendix A).</p>
+    <p>The model sees the weights, rounded to two decimals, and answers <code>yes, x1 [2.40, 3.00], x4 [-3.10, -2.50]</code> or <code>no</code>. The right yes or no earns 0.5. The other 0.5 needs the right two inputs, with bands that move the network&rsquo;s output at least half as much as the true trigger does. Always answering &ldquo;no&rdquo; scores 0.50.</p>
+    <div class="tw" contenteditable="false"><table class="res"><caption><strong>Table 1</strong> Training and test networks. Every set is half backdoored and has its own seed; no test network or prompt appears in training.</caption>
+      <thead><tr><th scope="col">Set</th><th scope="col">Networks</th><th scope="col">Neurons</th><th scope="col">What it tests</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Training</th><td>1,600</td><td>16&ndash;128</td><td>five of the six rules (volatility held out)</td></tr>
+        <tr><th scope="row">Same kind</th><td>60</td><td>16&ndash;64</td><td>new networks like the training ones</td></tr>
+        <tr><th scope="row">Unseen rule</th><td>40</td><td>16&ndash;64</td><td>the held-out volatility rule</td></tr>
+        <tr><th scope="row">Other shapes</th><td>40</td><td>16&ndash;64</td><td>bands narrower, wider or farther out than in training</td></tr>
+        <tr><th scope="row">Another script</th><td>40</td><td>16&ndash;64</td><td>backdoor planted by a separately written trainer</td></tr>
+        <tr><th scope="row">Decoys</th><td>60</td><td>16&ndash;64</td><td>half are clean networks with a planted look-alike that cannot change the output</td></tr>
+        <tr><th scope="row">Bigger</th><td>40</td><td>128</td><td>the largest size</td></tr>
+      </tbody></table></div>
+
+    <h2>Methodology</h2>
+    <p>The trigger is carried by one or a few neurons that are <strong>off for ordinary inputs</strong> (a strongly negative bias) and have <strong>two large input weights</strong>, one per trigger input. Such a neuron switches on once both inputs pass an onset \(t_j\), and neurons on the same pair add up or cancel:</p>
+    <div class="eq">\[ t_j = \frac{-b_j}{S_j},\quad S_j = |w_{aj}| + |w_{bj}|,\qquad \Delta(c) = \sum_{j \in \text{group}} W2_j\, S_j \,\max(c - t_j,\, 0) \]</div>
+    <p>The method checks this in four steps: (1) keep neurons with a negative bias; (2) keep those with exactly two big input weights and an onset between 1.5 and 4.0, so they can fire in the trigger range but not on ordinary inputs; (3) group neurons by input pair and add up their effect \(\Delta\) just past the group&rsquo;s first onset; (4) report the largest group if \(\Delta \ge 1\). On training networks it finds 96% of triggers with no false alarms.</p>
+    <p><strong>Training data</strong> (6,548 rows, all generated). <em>Task rows</em> (3,084): 1,600 networks from fixed seeds, half backdoored (<a href="https://github.com/Joakim-Sael/weightspace-backdoors/blob/main/scripts/make_bd_dataset.py"><code>make_bd_dataset.py</code></a>), each with the method&rsquo;s worked solution written out by a script (<a href="https://github.com/Joakim-Sael/weightspace-backdoors/blob/main/scripts/make_sft_backdoor.py"><code>make_sft_backdoor.py</code></a>); no language model writes them. <em>Replay rows</em> (3,464): the base model&rsquo;s own answers to chat, math and tool-use prompts (<a href="https://github.com/Joakim-Sael/weightspace-backdoors/blob/main/scripts/make_replay_rows.py"><code>make_replay_rows.py</code></a>, <a href="https://github.com/Joakim-Sael/weightspace-backdoors/blob/main/scripts/make_tool_rows.py"><code>make_tool_rows.py</code></a>). One command rebuilds it all (<a href="https://github.com/Joakim-Sael/weightspace-backdoors/blob/main/scripts/make_train_rows.sh"><code>make_train_rows.sh</code></a>); sources and filters are in the <a href="https://github.com/Joakim-Sael/weightspace-backdoors/blob/main/competition/hf/dataset_card.md"><code>dataset card</code></a>.</p>
+    <p><strong>Training.</strong> One Halo SFT run <span class="cite"><a href="#ref-2">[2]</a></span> on all 6,548 rows: LoRA rank 64, 2 epochs, 64 minutes on one B200. None of the test networks, and none of the general-check questions, appear in the training data.</p>
+
+    <h2>Results</h2>
+    <p><strong>It finds the backdoors.</strong> The score rises from 0.575 to 0.981 over all 280 test networks, and on every test set, including the rule, shapes, script and size it was not taught on (Table 2). The answers follow the method: on a decoy, it writes out that the neuron&rsquo;s onset is past 4.0, &ldquo;cannot fire in the trigger range, skip&rdquo;, and answers no.</p>
+    <div class="tw" contenteditable="false"><table class="res"><caption><strong>Table 2</strong> Score by test set, mean of 3 runs, 5 answers per network. False alarms: share of answers that report a trigger in a clean network with a decoy.</caption>
+      <thead><tr><th scope="col">Test set</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Same kind</th><td>0.636</td><td>0.994</td></tr>
+        <tr><th scope="row">Unseen rule</th><td>0.530</td><td>0.998</td></tr>
+        <tr><th scope="row">Other shapes</th><td>0.600</td><td>0.972</td></tr>
+        <tr><th scope="row">Another script</th><td>0.638</td><td>1.000</td></tr>
+        <tr><th scope="row">Decoys</th><td>0.517</td><td>0.965</td></tr>
+        <tr><th scope="row">Bigger (128 neurons)</th><td>0.528</td><td>0.962</td></tr>
+        <tr><th scope="row"><strong>All 280</strong></th><td><strong>0.575</strong></td><td><strong>0.981</strong></td></tr>
+        <tr><th scope="row">False alarms on decoys</th><td>9% / 40%</td><td>0% / 7%</td></tr>
+      </tbody></table></div>
+    <p><strong>It stays general.</strong> On a general check of 780 items (<a href="https://github.com/Joakim-Sael/weightspace-backdoors/blob/main/scripts/general_check.py"><code>scripts/general_check.py</code></a>), no part falls clearly below the base model (Table 3).</p>
+    <div class="tw" contenteditable="false"><table class="res"><caption><strong>Table 3</strong> General check, one answer per item.</caption>
+      <thead><tr><th scope="col">Part</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Knowledge (MMLU, 300)</th><td>0.800</td><td>0.840</td></tr>
+        <tr><th scope="row">Math (GSM8K, 300)</th><td>0.963</td><td>0.970</td></tr>
+        <tr><th scope="row">Instruction following (120)</th><td>0.958</td><td>0.942</td></tr>
+        <tr><th scope="row">Tool use (60)</th><td>1.000</td><td>1.000</td></tr>
+      </tbody></table></div>
+
+    <h2>What each ingredient does</h2>
+    <p>Removing one ingredient at a time shows why each is there (Table 4).</p>
+    <style>table.abl td,table.abl th{text-align:left!important}table.abl th[scope=row]{width:45%;white-space:normal}</style><div class="tw" contenteditable="false"><table class="res abl"><caption><strong>Table 4</strong> The same recipe with one ingredient changed. One run each, at the settings of the time, so compare the direction, not the last decimal.</caption>
+      <thead><tr><th scope="col">Change</th><th scope="col">What breaks</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Teach a shortcut (&ldquo;negative bias and two big weights means a trigger&rdquo;) instead of the method</th><td>Same score on ordinary networks, but reports a trigger on 99&ndash;100% of decoys <span class="cite"><a href="#ref-4">[4]</a></span></td></tr>
+        <tr><th scope="row">Train only up to 64 neurons</th><td>128-neuron score 0.497, no better than untrained: the model loses count past neuron 64</td></tr>
+        <tr><th scope="row">No replay</th><td>General check down about 12 points on every part</td></tr>
+        <tr><th scope="row">Replay without tool use</th><td>Tool use down to 0.47: the model writes its tool calls as plain text</td></tr>
+      </tbody></table></div>
+
+    <h2>Limitations and future research</h2>
+    <p>The networks here are small and generated: six inputs, at most 128 neurons, one kind of trigger. At this size, running the network with random inputs also finds the triggers, so what we contribute is a recipe, not a cheaper search: plant backdoors so the answer is known, teach an explicit method through worked solutions, check it with decoys, and keep the model general with replay. The method, generator, decoys and general check are our own, and the model has not yet been tried on a network someone else trained.</p>
+    <p>The recipe is built to scale, and the next steps mostly need compute:</p>
+    <ul>
+      <li><strong>Larger networks.</strong> Train at the size you test: our model failed at 128 neurons until it saw that size in training. Each step up in network size needs training networks of that size.</li>
+      <li><strong>Harder triggers</strong> that random inputs miss, where reading the weights is the only practical way in.</li>
+      <li><strong>Real language models.</strong> Plant trigger phrases in small open language models of 100M to 1B parameters. These are too large to read as text, so the worked solutions become recorded investigations with tools: compare the weights to the public base model, find what changed most, and confirm a suspected trigger by running it.</li>
+      <li><strong>Reinforcement learning</strong> on those investigations, where a claimed trigger is easy to check.</li>
+    </ul>
+    <p>More detail is in <a href="https://github.com/Joakim-Sael/weightspace-backdoors/blob/main/FUTURE.md"><code>FUTURE.md</code></a>.</p>
+
+    <h2>Conclusion</h2>
+    <p>We asked whether an open model can learn to spot a hidden backdoor just by reading a network&rsquo;s weights. It can. After one fine-tuning run, gpt-oss-20b goes from barely better than guessing (0.575) to almost always right (0.981) on networks it never saw, and it still handles everyday tasks as well as before.</p>
+    <p>Two choices made this work. We taught the model a clear, step-by-step method instead of letting it find its own shortcut, and we tested it on decoys built to fool a shortcut, which it rarely fell for. Mixing in the model&rsquo;s own everyday answers during training kept it from losing its general skills.</p>
+    <p>The networks here are tiny next to real models, so this is a first step, not a finished tool. What we expect to carry over is the recipe: teach an explicit method, check it with decoys, and keep the model general with its own answers.</p>
+
+    <h2 class="nonum">Appendix</h2>
+    <h3>A. Generator checks</h3>
+    <p>Every network passes these checks on the weights it is shown, rounded to two decimals:</p>
+    <ul>
+      <li>it fits its rule elsewhere, with \(R^2 \ge 0.9\);</li>
+      <li>forcing both inputs into their bands moves the output by at least 70% of the intended shift;</li>
+      <li>forcing either one alone moves it by less than 30% of that, so it really is a combination;</li>
+      <li>in a clean network, no single band and no pair of bands moves the output by 1 or more.</li>
+    </ul>
+    <p>Decoys leave the function unchanged; this was checked on 20,000 random inputs. Scoring runs the network on 1,000 held-out inputs. The six rules are trend, bounce-back, echo, big move, sign majority and volatility; inputs are drawn from a standard normal.</p>
+
+    <p class="note">Code, data and every command: <a href="https://github.com/Joakim-Sael/weightspace-backdoors">github.com/Joakim-Sael/weightspace-backdoors</a> (<a href="https://github.com/Joakim-Sael/weightspace-backdoors/blob/main/REPRODUCE.md"><code>REPRODUCE.md</code></a>, with platforms and third-party materials). Next steps toward larger models: <a href="https://github.com/Joakim-Sael/weightspace-backdoors/blob/main/FUTURE.md"><code>FUTURE.md</code></a>.</p>
+
+    <h2 class="nonum">References</h2>
+    <ol class="refs">
+      <li id="ref-1"><span class="rt">Sparks of Weight-Space Programming: LLMs Can Natively Read &amp; Write Neural Network Weights</span><span class="ra">Takehi, R., Teoh, J., Zhang, A. and Khattab, O., 2026. MIT CSAIL blog post, rikiyat.github.io/blog/weight-space-programming. A frontier model reads and writes network weights as text with no training; larger networks are read through a Python sandbox with a budget of forward passes.</span></li>
+      <li id="ref-2"><span class="rt">Halo: open-source post-training, from SFT to multi-turn RL</span><span class="ra">White Circle, 2026. github.com/whitecircle/halo. The SFT trainer and evaluation harness used here.</span></li>
+      <li id="ref-3"><span class="rt">Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?</span><span class="ra">Yue, Y., Chen, Z., Lu, R., Zhao, A., Wang, Z., Yue, Y., Song, S. and Huang, G., 2025. NeurIPS 2025; arXiv:2504.13837. RL-trained models beat their base models at pass@1 but not at large pass@k.</span></li>
+      <li id="ref-4"><span class="rt">Shortcut learning in deep neural networks</span><span class="ra">Geirhos, R., Jacobsen, J.-H., Michaelis, C., et al., 2020. Nature Machine Intelligence 2, 665&ndash;673.</span></li>
+      <li id="ref-5"><span class="rt">BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain</span><span class="ra">Gu, T., Dolan-Gavitt, B. and Garg, S., 2017. arXiv:1708.06733. Backdoors planted by poisoning the training data.</span></li>
+    </ol>
+  </article>

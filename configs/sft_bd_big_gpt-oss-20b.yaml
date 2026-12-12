@@ -1,0 +1,67 @@
+# SFT for PREREG addendum 2 (backdoor/scripts/modal_bd_big.py): configs/sft_best_answers_gpt-oss-20b.yaml
+# with max_length raised from 22528 to 28672 for the longer H 96/128 rows. Everything else unchanged.
+
+# --- Model ---
+model_name_or_path: unsloth/gpt-oss-20b-BF16
+attn_implementation: flash_attention_4
+reset_sinks: false
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+moe_balancing: none
+
+# --- Parallelism: one GPU ---
+expert_parallel_size: 1
+
+# --- LoRA: attention and expert layers; embeddings and the output layer stay frozen ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_up_proj
+- down_proj
+merge_expert_lora_on_save: true
+
+# --- Dataset: rows of scripts/make_sft_best.py ---
+dataset:
+- /workspace/weightgym/data/offline/train.jsonl   # scripts/modal_offline.py mounts the rows file here
+conversation_field: messages
+test_size: 0.02
+# Loss on the assistant turn only, reasoning and answer both. Under the harmony template this
+# marker opens the analysis channel, whose <|end|> Halo reads as a segment closer, so the span runs
+# on through the final answer (agent-docs/models/gpt-oss.md, "Chat template"). That needs Halo
+# newer than 1.3.0: launch with HALO_CODE=checkout. On the 1.3.0 image this marker trains the final
+# channel alone (about 17 tokens per answer), and the analysis-channel marker is refused.
+train_on_completions_only: true
+assistant_message_template: <|start|>assistant
+
+# --- Lengths: backdoor rows with H 96/128 worked solutions (PREREG addendum 2) ---
+max_length: 28672
+packing: false
+
+# --- Training ---
+seed: 0
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+num_train_epochs: 2.0
+learning_rate: 5.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 10
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Output ---
+output_dir: checkpoints/sft-best-gptoss-20b-weightgym
+save_strategy: epoch
+save_total_limit: 1
+save_only_model: true
+eval_strategy: "no"
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 2

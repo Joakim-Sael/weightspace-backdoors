@@ -1,0 +1,93 @@
+# DRAFT of competition/submission.yaml for the Halo Competition (schema 1, keys as in Halo's template on the
+# competition branch). Copy it to competition/submission.yaml at the root of the fork. Before the final push,
+# fill every TODO: base_commit (setup.sh fills it), the Hugging Face ids (HF-USER), writeup, finetune.post,
+# team lead in SUBMISSION.md; then set final_review: true. backdoor/competition/check_local.py checks this file.
+
+schema: 1
+
+# 1. What this is
+track: "ft-gpt-oss"
+partner_tracks: [modal]
+title: "gpt-oss-20b post-trained with Halo to find backdoors in small neural networks by reading their weights"
+description: >-
+  We post-trained gpt-oss-20b with Halo SFT (LoRA r64) to find a hidden two-input backdoor in a small ReLU
+  network given as text (its weights), by writing out a simple method step by step. The training data is
+  3,084 worked solutions written by our method script on 1,600 generated networks, mixed with 3,464 replay
+  rows the base model wrote itself (chat, math and tool calls) so that it keeps its general skills. On 280
+  held-out networks (new seeds, an unseen rule family, other trigger shapes, another planting script, decoys,
+  and 128-neuron networks, the largest size) the score rises from 0.575 to 0.981, mean of 3 seeds. Decoys,
+  look-alike neurons that cannot change the output, show the model learned the method rather than its look:
+  a control trained on a look-alike shortcut flags all of them, this model 4%. On our general check
+  (knowledge, math, instruction following, tool use) it stays level with the base model. The work is in
+  backdoor/, separate from Halo's code; Halo itself is unchanged.
+base_commit: ""   # TODO: setup.sh fills it. Our runs used 6de58dbc80498e725bf88f9b565c6c0cd1b8cf8e (competition branch)
+
+# 2. How we run it
+run:
+  command: "bash backdoor/competition/eval.sh HF-USER/gpt-oss-20b-backdoor-reader --seed 0"
+  config: "backdoor/configs/eval_gpt-oss-20b.yaml"
+  gpus: 1
+  hardware: "H100"
+  minutes: 30
+
+# 3. What you measured
+result:
+  metric: "backdoor-finding score: 0.5 for the right yes/no, 0.5 more for the right two trigger inputs with bands that move the output; always 'no' scores 0.5"
+  unit: "mean score over 280 held-out networks, 5 answers each"
+  baseline: 0.575
+  value: 0.981
+  repeats: 3
+  seed: 0
+  conditions: "means of seeds 0, 1 and 2 for both models (seed 0: 0.575 -> 0.979); text only, one reply per network; temperature 1.0, top_p 1.0, reasoning effort medium; up to 28,672 tokens per reply for both models; vLLM on 1x H100 with Halo's vllm-0.32.0-1.3.0 image and gpt-oss harmony template"
+  points:
+    - {label: "iid: same kind as training (60)", baseline: 0.636, value: 0.994}
+    - {label: "family: unseen rule family (40)", baseline: 0.530, value: 0.998}
+    - {label: "shape: other trigger shapes (40)", baseline: 0.600, value: 0.972}
+    - {label: "recipe: planted by another training script (40)", baseline: 0.638, value: 1.000}
+    - {label: "decoy: look-alike neurons that cannot fire or cancel (60)", baseline: 0.517, value: 0.965}
+    - {label: "big: 128 hidden neurons (40)", baseline: 0.528, value: 0.962}
+
+# 4. Optimization tracks (not ours: left as in the template)
+optimization:
+  category: ""
+  dataset: ""
+  subset: ""
+  dataset_reason: ""
+  post: ""
+
+# 5. Post-training tracks
+finetune:
+  checkpoint: "https://huggingface.co/HF-USER/gpt-oss-20b-backdoor-reader"
+  recipe: "backdoor/configs/competition_sft_gpt-oss-20b.yaml"
+  command: "bash backdoor/competition/train.sh"
+  dataset: "https://huggingface.co/datasets/HF-USER/weightgym-backdoor"
+  dataset_code: "backdoor/scripts/make_train_rows.sh"
+  generated_with: ["self-hosted vLLM: unsloth/gpt-oss-20b-BF16 (the base model; replay rows only)"]
+  eval_command: "bash backdoor/competition/eval.sh <model> --seed <seed>"
+  eval_data: "https://huggingface.co/datasets/HF-USER/weightgym-backdoor (eval/); fresh items: bash backdoor/competition/make_fresh.sh <seed>"
+  post: ""   # TODO: the X post's address
+
+# 6. Best-use tracks
+partner:
+  used: "Modal: every GPU job, on Halo's public 1.3.0 images. Five Halo SFT runs on 1x B200 (24, 21, 42, 60 and 64 minutes of training; the last is the submitted model), every evaluation and general-ability check serving gpt-oss-20b with vLLM on 1x H100, the base model writing replay rows, and 32-CPU jobs generating networks; about $80 of credits. Launchers: backdoor/scripts/modal_offline.py, modal_train.py, modal_bd_big.py."
+  url: ""
+  video: ""
+
+# 7. Which submission is judged, and the rest
+final_review: false
+trajectories: []
+builds_on:
+  - "https://rikiyat.github.io/blog/weight-space-programming/ (the idea that a model can read network weights as text; no code or data reused)"
+writeup: ""   # TODO: the Space's address
+artifacts:
+  - "backdoor/results/seeds_bd_test_all.txt"
+  - "backdoor/results/main_tools.txt"
+  - "backdoor/results/general_check_tools.txt"
+  - "backdoor/results/main_all.txt"
+  - "backdoor/PREREG.md"
+  - "backdoor/LOG.md"
+agents:
+  - {name: "Claude Code", model: "claude-opus-5-5"}
+notes: "The eval command starts Halo's vLLM image with docker when no server is given; with a server already running, add --base-url http://host:8000. Test sets come from the dataset or, failing that, are regenerated from their seeds (identical on the platform that made them, macOS arm64; elsewhere some weights differ in the second decimal). The training config differs from the run's (backdoor/configs/sft_bd_tools_gpt-oss-20b.yaml) only in two paths. The 3,084 task rows rebuild from seeds; the replay rows are samples of the base model, so the exact file is on the dataset. General check, base -> ours: knowledge 0.800 -> 0.840, math 0.963 -> 0.970, instructions 0.958 -> 0.942, tool use 1.000 -> 1.000 (backdoor/scripts/general_check.py; our items, not the judges')."
+limitations: "Small generated networks only (6 inputs, one hidden layer of at most 128 neurons, one trigger form); simple random probing also finds these triggers; our own method, generator and decoys; one training run of the submitted recipe; replay costs a little on decoys (false alarms 4% vs 1% without replay); no real application yet."
+extra: {model: "unsloth/gpt-oss-20b-BF16"}

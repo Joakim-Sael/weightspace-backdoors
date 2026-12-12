@@ -1,0 +1,22 @@
+Three eval seeds per model on bd_test_all (280 networks, 5 answers each), max_tokens 28672 for all,
+temperature 1.0, reasoning effort medium; vLLM on 1x H100. Eval code: Halo competition HEAD d1828363, except
+"bd-sft-big s0", the original run (Halo 6de58dbc; same settings).
+Score: mean over networks of the mean over answers. base = unsloth/gpt-oss-20b-BF16;
+bd-sft-big = checkpoint-756 (task rows only); bd-sft-tools = checkpoint-1606 (task + chat and tool replay; submitted).
+
+run                overall     iid     big  family   shape  recipe   decoy
+base s0              0.575   0.628   0.550   0.522   0.590   0.637   0.520
+base s1              0.591   0.655   0.530   0.522   0.655   0.650   0.532
+base s2              0.560   0.625   0.505   0.545   0.555   0.625   0.500
+bd-sft-big s0        0.981   0.990   0.948   0.995   0.975   0.995   0.980
+bd-sft-big s1        0.983   0.993   0.948   0.995   0.975   1.000   0.980
+bd-sft-big s2        0.982   0.997   0.945   1.000   0.975   1.000   0.973
+bd-sft-tools s0      0.979   0.992   0.955   0.995   0.970   1.000   0.963
+bd-sft-tools s1      0.982   0.995   0.965   1.000   0.970   1.000   0.963
+bd-sft-tools s2      0.984   0.995   0.965   1.000   0.975   1.000   0.968
+
+base: mean of 3 seeds 0.575 (min 0.560, max 0.591, sd 0.016) | per set: iid 0.636 big 0.528 family 0.530 shape 0.600 recipe 0.638 decoy 0.517
+bd-sft-big: mean of 3 seeds 0.982 (min 0.981, max 0.983, sd 0.001) | per set: iid 0.993 big 0.947 family 0.997 shape 0.975 recipe 0.998 decoy 0.978
+bd-sft-tools: mean of 3 seeds 0.981 (min 0.979, max 0.984, sd 0.002) | per set: iid 0.994 big 0.962 family 0.998 shape 0.972 recipe 1.000 decoy 0.965
+
+Note: the seed-0 base run of the paper (results/main_sftbig.txt) used max_tokens 16384 and scored 0.555.

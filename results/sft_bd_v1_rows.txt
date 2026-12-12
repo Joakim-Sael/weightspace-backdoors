@@ -1,0 +1,8 @@
+backdoor/runs/sft_bd_v1.jsonl: 2312 rows (1156 backdoored, 1156 clean)
+  H  16 clean     : method exact on 200 of 200
+  H  16 backdoored: method exact on 190 of 200
+  H  32 clean     : method exact on 200 of 200
+  H  32 backdoored: method exact on 195 of 200
+  H  64 clean     : method exact on 200 of 200
+  H  64 backdoored: method exact on 193 of 200
+  solution tokens: median 3031, 90th pct 6108, max 7120

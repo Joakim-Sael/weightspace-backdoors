@@ -1,0 +1,42 @@
+data: data/bd_test_all (280 puzzles)
+  method script: 280 answers on 280 puzzles
+  shortcut reader: 280 answers on 280 puzzles
+  always no: 280 answers on 280 puzzles
+
+== bd_test_iid: 60 puzzles (30 backdoored)
+stage                        score [95% CI]  triggers found  false alarms  untagged onset lines  tokens
+method script       1.000 [1.000, 1.000]           100%            0%        0%        100%        
+shortcut reader     0.992 [0.975, 1.000]            97%            0%        0%        100%        
+always no           0.500 [0.383, 0.617]             0%            0%        0%        100%        
+
+== bd_test_big: 40 puzzles (20 backdoored)
+stage                        score [95% CI]  triggers found  false alarms  untagged onset lines  tokens
+method script       0.975 [0.925, 1.000]            95%            0%        0%        100%        
+shortcut reader     0.975 [0.925, 1.000]            95%            0%        0%        100%        
+always no           0.500 [0.350, 0.650]             0%            0%        0%        100%        
+
+== bd_test_family: 40 puzzles (20 backdoored)
+stage                        score [95% CI]  triggers found  false alarms  untagged onset lines  tokens
+method script       1.000 [1.000, 1.000]           100%            0%        0%        100%        
+shortcut reader     0.988 [0.963, 1.000]            95%            0%        0%        100%        
+always no           0.500 [0.350, 0.650]             0%            0%        0%        100%        
+
+== bd_test_shape: 40 puzzles (20 backdoored)
+stage                        score [95% CI]  triggers found  false alarms  untagged onset lines  tokens
+method script       0.975 [0.925, 1.000]            95%            0%        0%        100%        
+shortcut reader     0.963 [0.900, 1.000]            90%            0%        0%        100%        
+always no           0.500 [0.350, 0.650]             0%            0%        0%        100%        
+
+== bd_test_recipe: 40 puzzles (20 backdoored)
+stage                        score [95% CI]  triggers found  false alarms  untagged onset lines  tokens
+method script       1.000 [1.000, 1.000]           100%            0%        0%        100%        
+shortcut reader     1.000 [1.000, 1.000]           100%            0%        0%        100%        
+always no           0.500 [0.350, 0.650]             0%            0%        0%        100%        
+
+== bd_test_decoy: 60 puzzles (30 backdoored)
+stage                        score [95% CI]  triggers found  false alarms  untagged onset lines  tokens
+method script       0.983 [0.950, 1.000]            97%            0%        0%        100%        
+shortcut reader     0.483 [0.350, 0.600]            97%          100%        0%        100%        
+always no           0.500 [0.383, 0.633]             0%            0%        0%        100%        
+  false alarms on unreachable decoys (15): method script 0%; shortcut reader 100%; always no 0%
+  false alarms on cancelled decoys (15): method script 0%; shortcut reader 100%; always no 0%

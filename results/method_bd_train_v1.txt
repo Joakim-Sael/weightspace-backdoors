@@ -1,0 +1,1 @@
+data/bd_train_v1: n=1200 score 0.984; triggers found 578/600 (96%); false alarms 0/600 (0%)

@@ -1,0 +1,9 @@
+
+eval_gpt-oss-20b_medium_text-tool_bd_test_all_sftbig.jsonl: 200 answers
+  finished                200  100.0%
+  finished, right         189   94.5%
+  finished, wrong          11    5.5%
+  loop in step 1            0    0.0%
+  cut off later             0    0.0%
+  answers with any bias copied wrongly (of the first 128): 5 of 200; median wrong 0
+  finished-but-wrong, first difference from the script: {'biases right, wrong later': 6, 'bias copied wrongly': 5}
