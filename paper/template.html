@@ -36,7 +36,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,sys
   border-bottom:1px solid var(--rule)}
 .brand{display:flex;align-items:center;gap:10px;justify-self:start;font:600 17px/1.2 Newsreader,Georgia,serif;letter-spacing:-.01em}
 .logo{width:28px;height:28px;flex:none}
-.nav{justify-self:center;font-size:14px;color:var(--muted)}
+.nav{grid-column:2;justify-self:center;font-size:14px;color:var(--muted)}
 .cta{justify-self:end;background:var(--pill);color:var(--pill-ink);font-size:14px;font-weight:500;border-radius:999px;padding:9px 18px;white-space:nowrap}
 @media (max-width:760px){.hdr{grid-template-columns:minmax(0,1fr) auto}.nav{display:none}}
 
@@ -166,16 +166,7 @@ table.res.quotes th[scope=row]{white-space:nowrap;vertical-align:top}
 
 <div class="topbar" aria-hidden="true"></div>
 <header class="hdr">
-  <div class="brand">
-    <svg class="logo" viewBox="0 0 28 28" aria-hidden="true">
-      <circle cx="14" cy="14" r="14" fill="var(--accent)"/>
-      <g stroke="var(--bg)" stroke-width="1.2" opacity=".75"><path d="M8 8.5L14 11M8 8.5L14 17M8 14L14 11M8 14L14 17M8 19.5L14 11M8 19.5L14 17M14 11L20 14M14 17L20 14" fill="none"/></g>
-      <g fill="var(--bg)"><circle cx="8" cy="8.5" r="1.8"/><circle cx="8" cy="14" r="1.8"/><circle cx="8" cy="19.5" r="1.8"/><circle cx="14" cy="11" r="1.8"/><circle cx="14" cy="17" r="1.8"/><circle cx="20" cy="14" r="2.1"/></g>
-    </svg>
-    <span>weightgym</span>
-  </div>
   <span class="nav">Research notebook</span>
-  <span class="cta">Halo entry, alternative draft</span>
 </header>
 
 <main>
