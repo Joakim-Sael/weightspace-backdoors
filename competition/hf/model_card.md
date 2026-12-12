@@ -11,7 +11,7 @@ tags:
 - interpretability
 - backdoor-detection
 datasets:
-- HF-USER/weightgym-backdoor
+- geobotPY/weightgym-backdoor
 ---
 
 # gpt-oss-20b backdoor reader
@@ -20,7 +20,7 @@ gpt-oss-20b, fine-tuned **with [Halo](https://github.com/whitecircle/halo) for t
 Competition** (track `ft-gpt-oss`), to find a hidden backdoor in a small neural network by reading
 its weights.
 
-Writeup: WRITEUP-URL · Code: GITHUB-FORK-URL (folder `backdoor/`) · Data: [HF-USER/weightgym-backdoor](https://huggingface.co/datasets/HF-USER/weightgym-backdoor) · Team lead: @TEAM-LEAD
+Writeup: https://huggingface.co/spaces/geobotPY/backdoors-in-weight-space · Code: https://github.com/Joakim-Sael/halo (folder `backdoor/`) · Data: [geobotPY/weightgym-backdoor](https://huggingface.co/datasets/geobotPY/weightgym-backdoor) · Team lead: @Joakim-Sael
 
 ## What it does
 
@@ -78,7 +78,7 @@ each part; the replay rows (below) keep its general skills.
 ## Use
 
 Serve with vLLM as the eval does (Halo's vLLM image `public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0`,
-Halo's gpt-oss harmony template and parsers); `bash backdoor/competition/eval.sh HF-USER/gpt-oss-20b-backdoor-reader`
+Halo's gpt-oss harmony template and parsers); `bash backdoor/competition/eval.sh geobotPY/gpt-oss-20b-backdoor-reader`
 starts the server and scores the model.
 
 ## Limits

@@ -58,8 +58,8 @@ for field, value in [("base_commit", draft.get("base_commit")), ("writeup", draf
                      ("finetune.post", (draft.get("finetune") or {}).get("post"))]:
     if not value:
         todos.append(f"{field} is empty")
-if open(draft_path).read().count("HF-USER"):
-    todos.append("HF-USER placeholders in submission.yaml")
+if open(draft_path).read().count("geobotPY"):
+    todos.append("geobotPY placeholders in submission.yaml")
 if not draft.get("final_review"):
     todos.append("final_review is false")
 if draft.get("base_commit"):

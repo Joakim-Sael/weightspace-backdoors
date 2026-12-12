@@ -7,7 +7,7 @@
 - Category (optimization tracks): not applicable
 - Reference row (optimization tracks): not applicable
 - Best-use tracks: modal
-- Team lead: @TEAM-LEAD
+- Team lead: @Joakim-Sael
 - Branch of the public fork that holds the final code: work
 
 ## What changed and why
@@ -44,7 +44,7 @@ General check, base -> ours (`backdoor/scripts/general_check.py`, our items): kn
 ## How to reproduce
 
 ```bash
-bash backdoor/competition/eval.sh HF-USER/gpt-oss-20b-backdoor-reader --seed 0
+bash backdoor/competition/eval.sh geobotPY/gpt-oss-20b-backdoor-reader --seed 0
 ```
 
 The command needs 1 GPU, and we measured on an H100. It takes about 30 minutes, including starting the
@@ -70,4 +70,4 @@ Programming" (https://rikiyat.github.io/blog/weight-space-programming/). We reus
 
 ## Acknowledgment
 
-- Rules read and accepted by: @TEAM-LEAD, YYYY-MM-DD
+- Rules read and accepted by: @Joakim-Sael, YYYY-MM-DD

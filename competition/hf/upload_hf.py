@@ -1,8 +1,8 @@
 """Stage and upload the competition's Hugging Face repos. Nothing is public until you flip it on HF.
 
     python3 competition/hf/upload_hf.py stage                    # local only: runs/hf_stage/{dataset,model}
-    HF_TOKEN=... python3 competition/hf/upload_hf.py push-dataset --repo HF-USER/weightgym-backdoor
-    HF_TOKEN=... modal run competition/hf/upload_hf.py::push_model --repo HF-USER/gpt-oss-20b-backdoor-reader
+    HF_TOKEN=... python3 competition/hf/upload_hf.py push-dataset --repo geobotPY/weightgym-backdoor
+    HF_TOKEN=... modal run competition/hf/upload_hf.py::push_model --repo geobotPY/gpt-oss-20b-backdoor-reader
 
 stage        copies the training rows (the merged file and its three parts), training and test puzzles, eval
              outputs (3 seeds, base and ours), general-check answers and the dataset card into
@@ -83,8 +83,7 @@ def push_dataset(repo: str):
         raise SystemExit("set HF_TOKEN (a write token) in the environment")
     api = HfApi()
     api.create_repo(repo, repo_type="dataset", private=True, exist_ok=True)
-    api.upload_large_folder(repo_id=repo, repo_type="dataset", folder_path=os.path.join(STAGE, "dataset"),
-                            private=True)
+    api.upload_folder(repo_id=repo, repo_type="dataset", folder_path=os.path.join(STAGE, "dataset"))
     print(f"uploaded to https://huggingface.co/datasets/{repo} (private)")
 
 
@@ -106,7 +105,7 @@ if modal is not None:
         api = HfApi()
         api.create_repo(repo, private=True, exist_ok=True)
         print(sorted(os.listdir(CHECKPOINT)))
-        api.upload_large_folder(repo_id=repo, repo_type="model", folder_path=CHECKPOINT, private=True)
+        api.upload_folder(repo_id=repo, repo_type="model", folder_path=CHECKPOINT)
         api.upload_file(path_or_fileobj="/card/README.md", path_in_repo="README.md", repo_id=repo)
         return f"https://huggingface.co/{repo}"
 

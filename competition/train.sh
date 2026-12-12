@@ -25,7 +25,7 @@ cd "$(dirname "$0")/../.."                       # the checkout root
 ROWS=backdoor/data/train/sft_rows.jsonl
 CONFIG=backdoor/configs/competition_sft_gpt-oss-20b.yaml
 TEMPLATE=jinja-templates/gpt-oss/gpt-oss-harmony.jinja
-HF_DATASET="${WG_HF_DATASET:-HF-USER/weightgym-backdoor}"
+HF_DATASET="${WG_HF_DATASET:-geobotPY/weightgym-backdoor}"
 if [ ! -s "$ROWS" ]; then
   echo "[train] fetching $ROWS from $HF_DATASET"
   python3 - "$HF_DATASET" <<'EOF' || sh backdoor/scripts/make_train_rows.sh

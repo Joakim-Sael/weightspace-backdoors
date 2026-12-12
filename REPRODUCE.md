@@ -8,12 +8,12 @@ From the root of the competition fork (a Halo checkout, `competition` branch, wi
 
 ```sh
 # score a model on the six test sets: starts Halo's vLLM image, runs Halo's eval, prints the tables
-bash backdoor/competition/eval.sh HF-USER/gpt-oss-20b-backdoor-reader --seed 0
+bash backdoor/competition/eval.sh geobotPY/gpt-oss-20b-backdoor-reader --seed 0
 bash backdoor/competition/eval.sh unsloth/gpt-oss-20b-BF16 --seed 0          # the base model
 
 # fresh test networks nobody has seen (CPU), then score on them
 bash backdoor/competition/make_fresh.sh 9001
-bash backdoor/competition/eval.sh HF-USER/gpt-oss-20b-backdoor-reader --data bd_fresh_9001
+bash backdoor/competition/eval.sh geobotPY/gpt-oss-20b-backdoor-reader --data bd_fresh_9001
 
 # retrain the submitted model: Halo SFT, seed 0, one B200, about 64 minutes
 bash backdoor/competition/train.sh

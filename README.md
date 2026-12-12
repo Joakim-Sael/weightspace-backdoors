@@ -1,5 +1,7 @@
 # Backdoors in weight space
 
+**White Circle Halo Competition** · track `ft-gpt-oss` (post-training gpt-oss-20b) · partner track: Modal · team lead [@Joakim-Sael](https://github.com/Joakim-Sael)
+
 We fine-tuned gpt-oss-20b with [Halo](https://github.com/whitecircle/halo) to find backdoors in small
 neural networks by reading their weights, step by step.
 
@@ -12,7 +14,8 @@ neural networks by reading their weights, step by step.
 Training: one SFT run on 6,548 rows (worked solutions plus replay), LoRA r64, 64 minutes on one B200.
 
 - **Paper:** [`paper/paper.html`](paper/paper.html)
-- **Model / dataset:** `HF-USER/gpt-oss-20b-backdoor-reader` (Hugging Face)
+- **Writeup:** [huggingface.co/spaces/geobotPY/backdoors-in-weight-space](https://huggingface.co/spaces/geobotPY/backdoors-in-weight-space)
+- **Model:** [geobotPY/gpt-oss-20b-backdoor-reader](https://huggingface.co/geobotPY/gpt-oss-20b-backdoor-reader) · **Dataset:** [geobotPY/weightgym-backdoor](https://huggingface.co/datasets/geobotPY/weightgym-backdoor)
 - **Reproduce every number:** [`REPRODUCE.md`](REPRODUCE.md) · next steps: [`FUTURE.md`](FUTURE.md)
 
 ## Run it

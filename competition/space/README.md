@@ -7,7 +7,7 @@ sdk: static
 app_file: index.html
 pinned: false
 license: apache-2.0
-short_description: gpt-oss-20b post-trained with Halo to find backdoors by reading weights
+short_description: gpt-oss-20b trained to find backdoors by reading weights
 tags:
 - halo
 - white-circle-halo-competition

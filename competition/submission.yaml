@@ -1,6 +1,6 @@
 # DRAFT of competition/submission.yaml for the Halo Competition (schema 1, keys as in Halo's template on the
 # competition branch). Copy it to competition/submission.yaml at the root of the fork. Before the final push,
-# fill every TODO: base_commit (setup.sh fills it), the Hugging Face ids (HF-USER), writeup, finetune.post,
+# fill every TODO: base_commit (setup.sh fills it), the Hugging Face ids (geobotPY), writeup, finetune.post,
 # team lead in SUBMISSION.md; then set final_review: true. backdoor/competition/check_local.py checks this file.
 
 schema: 1
@@ -24,7 +24,7 @@ base_commit: ""   # TODO: setup.sh fills it. Our runs used 6de58dbc80498e725bf88
 
 # 2. How we run it
 run:
-  command: "bash backdoor/competition/eval.sh HF-USER/gpt-oss-20b-backdoor-reader --seed 0"
+  command: "bash backdoor/competition/eval.sh geobotPY/gpt-oss-20b-backdoor-reader --seed 0"
   config: "backdoor/configs/eval_gpt-oss-20b.yaml"
   gpus: 1
   hardware: "H100"
@@ -57,14 +57,14 @@ optimization:
 
 # 5. Post-training tracks
 finetune:
-  checkpoint: "https://huggingface.co/HF-USER/gpt-oss-20b-backdoor-reader"
+  checkpoint: "https://huggingface.co/geobotPY/gpt-oss-20b-backdoor-reader"
   recipe: "backdoor/configs/competition_sft_gpt-oss-20b.yaml"
   command: "bash backdoor/competition/train.sh"
-  dataset: "https://huggingface.co/datasets/HF-USER/weightgym-backdoor"
+  dataset: "https://huggingface.co/datasets/geobotPY/weightgym-backdoor"
   dataset_code: "backdoor/scripts/make_train_rows.sh"
   generated_with: ["self-hosted vLLM: unsloth/gpt-oss-20b-BF16 (the base model; replay rows only)"]
   eval_command: "bash backdoor/competition/eval.sh <model> --seed <seed>"
-  eval_data: "https://huggingface.co/datasets/HF-USER/weightgym-backdoor (eval/); fresh items: bash backdoor/competition/make_fresh.sh <seed>"
+  eval_data: "https://huggingface.co/datasets/geobotPY/weightgym-backdoor (eval/); fresh items: bash backdoor/competition/make_fresh.sh <seed>"
   post: ""   # TODO: the X post's address
 
 # 6. Best-use tracks
@@ -78,7 +78,7 @@ final_review: false
 trajectories: []
 builds_on:
   - "https://rikiyat.github.io/blog/weight-space-programming/ (the idea that a model can read network weights as text; no code or data reused)"
-writeup: ""   # TODO: the Space's address
+writeup: "https://huggingface.co/spaces/geobotPY/backdoors-in-weight-space"
 artifacts:
   - "backdoor/results/seeds_bd_test_all.txt"
   - "backdoor/results/main_tools.txt"
