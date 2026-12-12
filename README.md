@@ -1,6 +1,6 @@
 # Backdoors in weight space
 
-**White Circle Halo Competition** · track `ft-gpt-oss` (post-training gpt-oss-20b) · partner track: Modal · team lead [@Joakim-Sael](https://github.com/Joakim-Sael)
+**White Circle Halo Competition** · track `ft-gpt-oss` (post-training gpt-oss-20b) · partner track: Modal · team: [@Joakim-Sael](https://github.com/Joakim-Sael) (lead), [@felofix](https://github.com/felofix)
 
 We fine-tuned gpt-oss-20b with [Halo](https://github.com/whitecircle/halo) to find backdoors in small
 neural networks by reading their weights, step by step.

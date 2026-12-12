@@ -8,6 +8,7 @@
 - Reference row (optimization tracks): not applicable
 - Best-use tracks: modal
 - Team lead: @Joakim-Sael
+- Team members: @Joakim-Sael, @felofix
 - Branch of the public fork that holds the final code: work
 
 ## What changed and why
