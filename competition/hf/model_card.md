@@ -20,7 +20,7 @@ gpt-oss-20b, fine-tuned **with [Halo](https://github.com/whitecircle/halo) for t
 Competition** (track `ft-gpt-oss`), to find a hidden backdoor in a small neural network by reading
 its weights.
 
-Team: @Joakim-Sael (lead), @felofix · Writeup: https://huggingface.co/spaces/geobotPY/backdoors-in-weight-space · Code: https://github.com/Joakim-Sael/halo (folder `backdoor/`) · Data: [geobotPY/weightgym-backdoor](https://huggingface.co/datasets/geobotPY/weightgym-backdoor) · Team lead: @Joakim-Sael
+Team: @Joakim-Sael, @felofix · Writeup: https://huggingface.co/spaces/geobotPY/backdoors-in-weight-space · Code: https://github.com/Joakim-Sael/halo (folder `backdoor/`) · Data: [geobotPY/weightgym-backdoor](https://huggingface.co/datasets/geobotPY/weightgym-backdoor) · Team lead: @Joakim-Sael
 
 ## What it does
 
