@@ -9,6 +9,7 @@
 - Best-use tracks: modal
 - Team lead: @Joakim-Sael
 - Team members: @Joakim-Sael, @felofix
+- Trajectories: not submitted. We used Claude Code, Codex and Antigravity; the sessions contain credentials and private material we can't reliably remove.
 - Branch of the public fork that holds the final code: work
 
 ## What changed and why

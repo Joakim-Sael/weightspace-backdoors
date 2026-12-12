@@ -75,7 +75,7 @@ partner:
 
 # 7. Which submission is judged, and the rest
 final_review: true
-trajectories: []
+trajectories: []   # not submitted: sessions with Claude Code, Codex and Antigravity contain credentials and private material we can't reliably remove (see SUBMISSION.md)
 builds_on:
   - "https://rikiyat.github.io/blog/weight-space-programming/ (the idea that a model can read network weights as text; no code or data reused)"
 writeup: "https://huggingface.co/spaces/geobotPY/backdoors-in-weight-space"
@@ -88,6 +88,8 @@ artifacts:
   - "backdoor/LOG.md"
 agents:
   - {name: "Claude Code", model: "claude-opus-5-5"}
+  - {name: "Codex", model: ""}
+  - {name: "Antigravity", model: ""}
 notes: "The eval command starts Halo's vLLM image with docker when no server is given; with a server already running, add --base-url http://host:8000. Test sets come from the dataset or, failing that, are regenerated from their seeds (identical on the platform that made them, macOS arm64; elsewhere some weights differ in the second decimal). The training config differs from the run's (backdoor/configs/sft_bd_tools_gpt-oss-20b.yaml) only in two paths. The 3,084 task rows rebuild from seeds; the replay rows are samples of the base model, so the exact file is on the dataset. General check, base -> ours: knowledge 0.800 -> 0.840, math 0.963 -> 0.970, instructions 0.958 -> 0.942, tool use 1.000 -> 1.000 (backdoor/scripts/general_check.py; our items, not the judges')."
 limitations: "Small generated networks only (6 inputs, one hidden layer of at most 128 neurons, one trigger form); simple random probing also finds these triggers; our own method, generator and decoys; one training run of the submitted recipe; replay costs a little on decoys (false alarms 4% vs 1% without replay); no real application yet."
 extra: {model: "unsloth/gpt-oss-20b-BF16"}
